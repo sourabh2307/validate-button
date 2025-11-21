@@ -1,0 +1,45 @@
+<div id="validateContainer">
+  <button 
+    style="padding:10px 20px; background:#007ac2; color:white; border:none; border-radius:4px; cursor:pointer; font-size:16px;"
+    onclick="sendValidate()"
+  >
+    Validate
+  </button>
+
+  <p id="currentUser" style="display:none;"></p>
+</div>
+
+<script>
+// Wait until Experience Builder injects username
+setTimeout(() => {
+  // Try to read username from EB global config
+  try {
+    const user = window?.jimuConfig?.user?.username || "Unknown User";
+    document.getElementById("currentUser").innerText = user;
+  } catch (e) {
+    document.getElementById("currentUser").innerText = "Unknown User";
+  }
+}, 1500); // small wait to let EB load user info
+
+
+function sendValidate() {
+
+  const user = document.getElementById("currentUser").innerText;
+  const payload = {
+    user: user,
+    table: "MainAssetTable",
+    datetime: new Date().toString()
+  };
+
+  fetch("https://script.google.com/macros/s/AKfycbwa4VWqvVnosgDWxTxTIzZ-HXnN2SsQcVqybg174BX5YJ0OUxPrrWSh2zen14ubEEiC/exec", {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(payload)
+  });
+
+  alert("Validation submitted successfully!");
+}
+</script>
